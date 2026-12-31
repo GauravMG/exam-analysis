@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.env
+apps/api/uploads*
+apps/web/test-results
+apps/web/playwright-report
+.git
+docs

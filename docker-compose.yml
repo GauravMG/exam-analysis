@@ -1,0 +1,92 @@
+# Development stack: `docker compose up` runs everything with hot reload.
+#   Web (Vite)      http://localhost:5173
+#   API (Express)   http://localhost:4000
+#   Mailpit UI      http://localhost:8025
+#   PostgreSQL      localhost:5544 (user/password: exam/exam, db: examdb; tests use exam_test)
+x-node-dev: &node-dev
+  build:
+    context: .
+    dockerfile: docker/Dockerfile.dev
+  image: exam-platform-dev:latest
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: exam-postgres
+    environment:
+      POSTGRES_USER: exam
+      POSTGRES_PASSWORD: exam
+      POSTGRES_DB: examdb
+    ports:
+      - "5544:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exam"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: exam-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  api:
+    <<: *node-dev
+    container_name: exam-api
+    working_dir: /app/apps/api
+    # migrate → seed (skipped automatically when demo data already exists) → watch mode
+    command: sh -c "npx prisma generate && npx prisma migrate deploy && npx tsx prisma/seed.ts && npx tsx watch --clear-screen=false src/server.ts"
+    environment:
+      NODE_ENV: development
+      PORT: "4000"
+      DATABASE_URL: postgresql://exam:exam@postgres:5432/examdb?schema=public
+      TEST_DATABASE_URL: postgresql://exam:exam@postgres:5432/exam_test?schema=public
+      WEB_URL: http://localhost:5173
+      API_URL: http://localhost:4000
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_FROM: "ExamPrep Portal <no-reply@examprep.local>"
+      UPLOAD_DIR: ./uploads
+      PAYMENT_WEBHOOK_SECRET: dev-mock-webhook-secret
+      COOKIE_SECURE: "false"
+      JOBS_ENABLED: "true"
+      LOG_LEVEL: info
+    volumes:
+      - ./apps/api:/app/apps/api
+      - /app/apps/api/node_modules
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 10
+
+  web:
+    <<: *node-dev
+    container_name: exam-web
+    working_dir: /app/apps/web
+    command: npx vite --host 0.0.0.0 --port 5173
+    environment:
+      VITE_API_PROXY: http://api:4000
+    volumes:
+      - ./apps/web:/app/apps/web
+      - /app/apps/web/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

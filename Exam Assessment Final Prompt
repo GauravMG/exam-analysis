@@ -1,0 +1,2048 @@
+You are an experienced **Product Manager, Business Analyst, Solution Architect, UX Architect, QA Architect, Database Architect, and Technical Documentation Specialist**.
+
+I am planning to build a **commercial, public-facing Online Exam Assessment Platform** with a separate **Admin Portal**.
+
+The purpose of this platform is to allow public users to discover and attempt different examinations/mock tests, while allowing administrators to create, manage, publish, evaluate, and analyze those exams.
+
+The platform should be designed as a **scalable and reusable product**, not as a single-purpose examination website.
+
+I want you to create a comprehensive, implementation-ready **Product Requirements Document (PRD) + Software Requirements Specification (SRS)** that can be directly shared with my developer and used as the baseline for:
+
+* Product development
+* UI/UX design
+* Database design
+* API development
+* QA testing
+* UAT
+* Security testing
+* Performance testing
+* Production deployment
+* Future product expansion
+
+Do NOT provide only a high-level overview.
+
+The document must cover **modules, screens, functionality, workflows, business rules, validations, edge cases, database entities, APIs, permissions, security, reports, acceptance criteria, and non-functional requirements**.
+
+Where a requirement is not explicitly defined, do not silently invent a business rule. Put it under **Open Decisions / Recommendations** and clearly distinguish confirmed requirements from recommendations.
+
+---
+
+# 1. PRODUCT OVERVIEW
+
+The product is a public online examination and assessment platform.
+
+The core concept is:
+
+1. Anyone can visit the platform.
+2. Public users can browse available exams/mock tests.
+3. Users must register/login before attempting an exam.
+4. Admins can create different categories of exams.
+5. An exam can contain multiple subjects/sections.
+6. Exams can contain multiple question types.
+7. Questions can be imported in bulk through CSV.
+8. Admins can configure scoring and exam rules.
+9. Users can attempt exams through an online examination engine.
+10. The system automatically evaluates objective questions.
+11. Users receive detailed performance reports.
+12. The platform supports both free and paid exams.
+13. The platform should support certificates.
+14. The platform must be responsive across desktop, tablet, and mobile browsers.
+15. The architecture must support future commercial expansion.
+
+Example:
+
+**SSC CGL Mock Test – 2025 Batch 1**
+
+* Category: SSC
+* Duration: 60 minutes
+* Multiple Sections
+* Multiple Question Types
+* Free/Paid
+* Configurable scoring
+* Configurable negative marking
+* Randomized questions/options
+* Detailed result
+* Certificate where applicable
+
+---
+
+# 2. PRODUCT PHASES
+
+Divide the product into three major phases.
+
+## Phase 1 – MVP
+
+Include the minimum functionality required to launch a reliable public online exam platform.
+
+## Phase 2 – Advanced Exam Features
+
+Include advanced exam engine capabilities, enhanced security, analytics, question management, and advanced assessment features.
+
+## Phase 3 – Commercial / Monetization
+
+Include paid exams, payment processing, orders, entitlements, revenue reporting, refunds, coupons, subscriptions, etc.
+
+For every major feature, clearly classify it as:
+
+* MVP
+* Phase 2
+* Phase 3
+* Future / Optional
+
+Do not unnecessarily overload Phase 1.
+
+---
+
+# 3. USER TYPES AND ROLES
+
+Define the complete role and permission model.
+
+At minimum consider:
+
+### Public User
+
+Can browse public exams but cannot attempt an exam without registration/login.
+
+### Registered User
+
+Can:
+
+* View available exams
+* Start exams
+* Resume exams
+* Submit exams
+* View results
+* View attempt history
+* Download certificates
+* Manage profile
+
+### Admin
+
+Can manage exams, questions, users, reports, etc.
+
+### Super Admin
+
+Can manage administrators, roles, permissions, and system configuration.
+
+### Exam Manager
+
+Can create and manage exams.
+
+### Question/Content Manager
+
+Can create, import, edit, and manage questions.
+
+### Report/Analytics Manager
+
+Can access reports and analytics.
+
+The role system must be configurable.
+
+For every role define:
+
+* Purpose
+* Permissions
+* Create
+* Read
+* Update
+* Delete
+* Publish
+* Import
+* Export
+* Approve
+* Manage users
+* Manage exams
+* Manage questions
+* Manage reports
+
+Design proper **Role-Based Access Control (RBAC)**.
+
+---
+
+# 4. PUBLIC WEBSITE
+
+Define all public-facing pages.
+
+At minimum include:
+
+* Home
+* Exam Listing
+* Exam Categories
+* Exam Search
+* Exam Filters
+* Exam Details
+* Exam Instructions
+* Login
+* Registration
+* Forgot Password
+* Password Setup
+* Contact/Support
+* Terms & Conditions
+* Privacy Policy
+
+For every page define:
+
+* Purpose
+* UI components
+* Fields
+* Buttons
+* Validation
+* Loading state
+* Empty state
+* Error state
+* Success state
+* Authentication requirement
+
+A public user should be able to browse exams.
+
+Example:
+
+SSC CGL Mock Test
+
+100 Questions
+60 Minutes
+Negative Marking: Yes
+Free
+
+[Start Exam]
+
+If the user is not logged in, clicking Start Exam should redirect the user to Login/Register.
+
+---
+
+# 5. USER REGISTRATION
+
+Registration must contain:
+
+| Field         | Required |
+| ------------- | -------- |
+| First Name    | Yes      |
+| Last Name     | No       |
+| Email Address | Yes      |
+| Mobile Number | Yes      |
+
+Define:
+
+* Field validation
+* Email format validation
+* Mobile number validation
+* Duplicate email handling
+* Duplicate mobile handling
+* Registration success
+* Registration failure
+* Account activation state
+* Password setup process
+
+Registration flow:
+
+Register
+→ Submit Registration
+→ Account Created
+→ Password Setup Email Sent
+→ User Opens Link
+→ User Creates Password
+→ Account Activated
+→ Login
+
+No OTP verification is required for the current requirement.
+
+---
+
+# 6. PASSWORD SETUP
+
+After registration, the system must send a password setup link to the registered email.
+
+Define:
+
+* Secure token
+* Token expiration
+* Single-use token
+* Password rules
+* Confirm password
+* Invalid token
+* Expired token
+* Already-used token
+* Resend password setup link
+* Security considerations
+
+---
+
+# 7. LOGIN
+
+Users can login using:
+
+* Email + Password
+  OR
+* Mobile Number + Password
+
+Define:
+
+* Valid login
+* Invalid credentials
+* User not found
+* Inactive account
+* Locked account
+* Failed login attempts
+* Session creation
+* Session timeout
+* Logout
+* Concurrent sessions
+* Security controls
+
+Captcha is not mandatory for MVP.
+
+Architecture should allow CAPTCHA to be added later.
+
+---
+
+# 8. FORGOT PASSWORD
+
+Flow:
+
+Login
+→ Forgot Password
+→ Enter Email
+→ Send Reset Link
+→ User receives email
+→ Opens secure link
+→ Sets new password
+→ Password updated
+→ Redirect to Login
+
+Define:
+
+* Token expiry
+* Single-use token
+* Invalid token
+* Expired token
+* Password validation
+* Security rules
+* Resend reset link
+
+---
+
+# 9. USER DASHBOARD
+
+After login, users should have a dashboard.
+
+Include:
+
+* Available Exams
+* My Exams
+* Ongoing Exams
+* Completed Exams
+* My Attempts
+* My Results
+* Certificates
+* Profile
+* Change Password
+* Purchase History for paid exams
+* Payment History
+* Continue Exam
+
+Define dashboard states for:
+
+* New user
+* User with no exams
+* User with ongoing exam
+* User with completed exams
+* User with paid exams
+
+---
+
+# 10. EXAM CATALOG
+
+The system must support configurable exam categories.
+
+Example:
+
+SSC
+
+* SSC CGL
+* SSC CHSL
+
+Banking
+
+* IBPS
+* SBI
+
+Railway
+
+* RRB
+
+UPSC
+
+* Civil Services
+
+The actual category structure must be configurable by Admin.
+
+Support:
+
+* Category
+* Subcategory
+* Exam
+* Subject
+* Section
+* Tags
+* Difficulty
+* Language
+* Exam Type
+* Free/Paid
+
+Users should be able to:
+
+* Search
+* Filter
+* Sort
+* View exam details
+
+Possible filters:
+
+* Category
+* Subject
+* Free/Paid
+* Difficulty
+* Duration
+* Exam status
+
+---
+
+# 11. EXAM STRUCTURE
+
+An exam can contain multiple sections/subjects.
+
+Example:
+
+SSC CGL Mock Test
+
+1. General Intelligence
+2. English
+3. Quantitative Aptitude
+4. General Awareness
+
+Each section may contain:
+
+* Section Name
+* Description
+* Questions
+* Marks
+* Negative Marks
+* Question Order
+* Randomization
+* Navigation Rules
+
+Define clearly whether configuration can be:
+
+* Exam level
+* Section level
+* Question level
+
+Define precedence if multiple levels contain different settings.
+
+---
+
+# 12. EXAM CREATION
+
+Admin must be able to create an exam.
+
+Exam fields should include:
+
+* Exam Name
+* Exam Code
+* Description
+* Category
+* Subcategory
+* Exam Type
+* Language
+* Free/Paid
+* Price
+* Duration
+* Maximum Attempts
+* Start Date
+* End Date
+* Total Questions
+* Maximum Marks
+* Passing Marks
+* Instructions
+* Sections
+* Subjects
+* Randomization settings
+* Negative marking
+* Auto-save
+* Security settings
+* Result visibility
+* Certificate settings
+
+Define all validations.
+
+---
+
+# 13. EXAM LIFECYCLE
+
+Use an exam lifecycle such as:
+
+DRAFT
+→ REVIEW
+→ PUBLISHED
+→ ACTIVE
+→ CLOSED
+→ ARCHIVED
+
+Define:
+
+* Who can change status
+* Allowed actions at each status
+* Publish rules
+* Unpublish rules
+* Closing rules
+* Archive rules
+* Editing rules
+
+An already published exam may be edited.
+
+However, changes that could affect existing attempts/results must be handled safely.
+
+Recommend and document an **Exam Versioning** strategy.
+
+Historical attempts must preserve the exam/question configuration that existed when the attempt was created.
+
+---
+
+# 14. QUESTION TYPES
+
+The platform must support all of the following:
+
+1. Single Choice MCQ
+2. Multiple Choice MCQ
+3. True/False
+4. Numerical Answer
+5. Fill in the Blank
+6. Match the Following
+7. Assertion & Reason
+8. Passage/Comprehension Based Questions
+9. Image-Based Questions
+10. Audio/Video-Based Questions
+
+For each question type define:
+
+* UI
+* Input
+* Answer format
+* Correct answer configuration
+* Validation
+* Scoring
+* Partial scoring if applicable
+* Negative marking
+* Randomization
+* Result display
+* CSV structure
+* Edge cases
+
+---
+
+# 15. QUESTION OPTIONS
+
+For applicable question types:
+
+* Minimum options
+* Maximum options
+
+must be configurable.
+
+Support up to **6 options**.
+
+Example:
+
+A
+B
+C
+D
+E
+F
+
+Admin should not be forced to provide six options.
+
+---
+
+# 16. QUESTION MARKING
+
+Marks must be configurable at the **individual question level**.
+
+Example:
+
+Question 1:
+
+* Correct: +2
+* Wrong: -0.5
+* Unattempted: 0
+
+Question 2:
+
+* Correct: +1
+* Wrong: -0.25
+* Unattempted: 0
+
+Support:
+
+* Positive marks
+* Negative marks
+* Zero marks
+* Partial marks where applicable
+* Decimal marks
+* Maximum marks
+* Scoring formulas
+* Rounding rules
+
+---
+
+# 17. EXAM TIMER
+
+Each exam must have a configurable duration.
+
+Example:
+
+SSC Mock Test – 60 Minutes
+
+The exam engine must support:
+
+* Countdown timer
+* Automatic submission when time expires
+* Warning notifications
+* Default warnings at 10 minutes and 5 minutes
+* Configurable warning intervals
+* Server-side time validation
+* Timer persistence
+* Timer synchronization
+
+Define:
+
+* Timer start
+* Timer pause/resume rules
+* Browser refresh
+* Network disconnect
+* Session expiration
+* Multiple tabs
+* Time expiration
+* Auto submission
+* Remaining time calculation
+
+The timer must not rely exclusively on client-side JavaScript.
+
+---
+
+# 18. EXAM NAVIGATION
+
+Users should have:
+
+* Next
+* Previous
+* Question number palette
+* Section navigation
+* Mark for Review
+* Clear Answer
+* Answered indicator
+* Unanswered indicator
+* Marked for Review indicator
+* Answered + Marked for Review indicator
+
+Define every possible question state.
+
+---
+
+# 19. ANSWER MODIFICATION
+
+This is an important confirmed business rule.
+
+### During the exam:
+
+Users **CAN change their answer**.
+
+Example:
+
+Question 1 → Select A
+Go to Question 2
+Return to Question 1
+Change A → B
+
+This is allowed.
+
+Users can navigate backward and forward during the active exam.
+
+### After final submission:
+
+Users **CANNOT change answers**.
+
+Once final submission is completed:
+
+* Attempt becomes locked
+* Answers become immutable
+* Score becomes final
+* Result is generated
+* User cannot modify the attempt
+
+Any administrative correction must be handled through an authorized administrative process and must be audited.
+
+---
+
+# 20. QUESTION RANDOMIZATION
+
+Admin can configure:
+
+* Randomize Questions: Yes/No
+* Randomize Options: Yes/No
+
+Define:
+
+* Randomization logic
+* Random seed/session consistency
+* Stable question order during refresh
+* Stable order during network recovery
+* User-specific question order
+* User-specific option order
+* Result mapping
+
+Once an attempt begins, the generated question order must be stored so that refresh/recovery does not unexpectedly change the exam.
+
+---
+
+# 21. ATTEMPT MANAGEMENT
+
+Maximum attempts must be Admin configurable.
+
+Examples:
+
+* 1
+* 2
+* 3
+* Unlimited
+
+Define:
+
+* Attempt creation
+* Attempt start
+* Attempt in progress
+* Attempt resume
+* Attempt completion
+* Attempt expiration
+* Attempt abandonment
+* Retake
+* Attempt numbering
+* Attempt history
+
+Support configurable result-selection rules such as:
+
+* Latest Attempt
+* Best Score
+* All Attempts
+
+Do not assume one rule; make it configurable where practical.
+
+---
+
+# 22. AUTO-SAVE
+
+Answers must be automatically saved.
+
+Define:
+
+* Save on answer selection
+* Save on navigation
+* Periodic background save
+* Server persistence
+* Browser refresh recovery
+* Browser close recovery
+* Network recovery
+* API retry
+* Conflict handling
+
+The user should not lose already saved answers because of a temporary network or browser issue.
+
+---
+
+# 23. NETWORK FAILURE
+
+Handle:
+
+* Internet disconnect
+* API timeout
+* Server error
+* Browser refresh
+* Browser close
+* Session interruption
+* Temporary network failure
+
+The system should:
+
+1. Preserve already saved answers.
+2. Inform the user about connection loss.
+3. Attempt reconnection where possible.
+4. Resume synchronization when connection returns.
+5. Preserve the server-calculated exam end time.
+
+Define exact behavior for prolonged disconnection.
+
+---
+
+# 24. EXAM SUBMISSION
+
+Support:
+
+### Manual Submission
+
+User clicks:
+
+**Submit Exam**
+
+System displays confirmation.
+
+Example:
+
+"You have attempted 85 of 100 questions. Are you sure you want to submit?"
+
+### Automatic Submission
+
+When timer reaches zero:
+
+* Exam automatically submits
+* Saved answers are evaluated
+* Attempt is locked
+* Result is generated
+
+Prevent duplicate submissions.
+
+Define:
+
+* Submission API
+* Submission confirmation
+* Unanswered warning
+* Marked-for-review warning
+* Duplicate submission prevention
+* Submission failure
+* Retry behavior
+* Final locking
+
+---
+
+# 25. RESULT ENGINE
+
+After submission calculate:
+
+* Total Questions
+* Attempted
+* Unattempted
+* Correct
+* Incorrect
+* Total Marks
+* Obtained Marks
+* Percentage
+* Time Taken
+* Section-wise score
+* Subject-wise score
+* Question-wise result
+* Correct Answer
+* User Answer
+* Positive marks
+* Negative marks
+* Final score
+* Pass/Fail if applicable
+
+Provide exact formulas.
+
+Example:
+
+Final Score = Sum(Correct Marks) - Sum(Negative Marks)
+
+Do not assume this formula is universal; support configurable scoring models where required.
+
+---
+
+# 26. RESULT VISIBILITY
+
+Admin should be able to configure result visibility.
+
+Possible modes:
+
+1. Immediately after submission
+2. After exam closes
+3. At scheduled date/time
+4. Manual publication by Admin
+
+Define all states.
+
+---
+
+# 27. QUESTION EXPLANATIONS
+
+The question model should support:
+
+* Explanation
+* Solution
+* Reference/source
+* Video explanation
+
+This can be optional.
+
+Admin can decide whether explanations are visible:
+
+* Immediately
+* After exam
+* After result publication
+* Never
+
+---
+
+# 28. CERTIFICATES
+
+The system must support certificates.
+
+Define:
+
+* Eligibility criteria
+* Certificate template
+* User name
+* Exam name
+* Score
+* Percentage
+* Date
+* Certificate ID
+* Verification URL/code
+* Download
+* Print
+* Admin configuration
+
+---
+
+# 29. ADMIN PORTAL
+
+Create a complete Admin Portal.
+
+Modules:
+
+1. Dashboard
+2. User Management
+3. Role Management
+4. Permission Management
+5. Category Management
+6. Subject Management
+7. Section Management
+8. Exam Management
+9. Question Bank
+10. Question Management
+11. CSV Import
+12. CSV Validation
+13. Exam Publishing
+14. Attempt Management
+15. Result Management
+16. Certificate Management
+17. Reports
+18. Analytics
+19. Payment Management
+20. Order Management
+21. Notification Management
+22. Audit Logs
+23. System Configuration
+
+Define every module in detail.
+
+---
+
+# 30. CSV QUESTION IMPORT
+
+Admin must be able to upload questions in bulk through CSV.
+
+Design a standard CSV template.
+
+Possible fields:
+
+* Question ID
+* Question Type
+* Question Text
+* Category
+* Subject
+* Section
+* Difficulty
+* Option A
+* Option B
+* Option C
+* Option D
+* Option E
+* Option F
+* Correct Answer
+* Marks
+* Negative Marks
+* Explanation
+* Media Reference
+* Tags
+* Status
+
+Clearly identify:
+
+* Required fields
+* Optional fields
+* Conditional fields
+* Data types
+* Allowed values
+
+CSV validation must detect:
+
+* Missing required fields
+* Invalid question type
+* Invalid correct answer
+* Invalid marks
+* Invalid negative marks
+* Duplicate questions
+* Invalid section
+* Invalid subject
+* Invalid media
+* Invalid option count
+* Malformed CSV
+
+Provide an import preview.
+
+Show row-level errors.
+
+Example:
+
+Row 12:
+Invalid Question Type.
+
+Row 18:
+Correct Answer is missing.
+
+Row 25:
+Invalid Negative Marks.
+
+Define whether import should support:
+
+* Full rollback
+  OR
+* Partial successful import
+
+Recommend the safer approach.
+
+Provide:
+
+* Import history
+* Import ID
+* Uploaded by
+* Upload date/time
+* Total rows
+* Successful rows
+* Failed rows
+* Download error report
+
+---
+
+# 31. QUESTION BANK
+
+Create a reusable Question Bank.
+
+Questions can be reused across multiple exams.
+
+Define:
+
+* Question ID
+* Question version
+* Question status
+* Question ownership
+* Exam-question mapping
+* Section-question mapping
+* Question reuse
+* Question editing
+* Question versioning
+
+Critical rule:
+
+If a question is modified after users have already attempted an exam, historical attempts must continue to show the original question and answer state.
+
+---
+
+# 32. MEDIA QUESTIONS
+
+Support image-based questions.
+
+Architecture should be extensible for:
+
+* Images
+* Audio
+* Video
+* Diagrams
+* Mathematical expressions
+
+Define:
+
+* File types
+* File size limits
+* Upload validation
+* Storage
+* Security
+* Access control
+* Broken media behavior
+* CDN considerations
+
+---
+
+# 33. SECURITY
+
+Security features should be configurable where appropriate.
+
+Consider:
+
+* Full-screen mode
+* Tab-switch detection
+* Multiple-tab detection
+* Copy restriction
+* Paste restriction
+* Right-click restriction
+* Browser refresh handling
+* Session validation
+* Token expiration
+* Concurrent login handling
+* IP logging
+* Device logging
+* Suspicious activity logging
+* Rate limiting
+* API authorization
+* Secure password hashing
+* Input validation
+* File upload security
+* SQL Injection prevention
+* XSS protection
+* CSRF protection where applicable
+* Secure session management
+
+Clearly distinguish between:
+
+**Security controls that can technically enforce restrictions**
+
+and
+
+**Controls that only act as deterrents.**
+
+---
+
+# 34. FREE AND PAID EXAMS
+
+The platform must support:
+
+### Free Exam
+
+User can attempt without payment.
+
+### Paid Exam
+
+User must purchase access before attempting.
+
+Phase 3 should support:
+
+* Price
+* Currency
+* Order
+* Payment
+* Payment status
+* Transaction ID
+* Purchase date
+* Entitlement
+* Refund
+* Failed payment
+* Duplicate payment
+* Payment callback/webhook
+* Invoice/receipt
+
+Do not assume a specific payment gateway.
+
+Design the architecture so a payment provider can be integrated later.
+
+---
+
+# 35. USER REPORTS
+
+Users should be able to see:
+
+* Attempt history
+* Exam results
+* Score
+* Percentage
+* Correct answers
+* Incorrect answers
+* Unattempted questions
+* Section performance
+* Subject performance
+* Question-wise analysis
+* Time analysis
+* Certificates
+* Paid exam purchase history
+
+Support downloadable reports where appropriate.
+
+---
+
+# 36. ADMIN REPORTS
+
+Admin reporting should include:
+
+### User Reports
+
+* Total users
+* New users
+* Active users
+* User registrations by date
+
+### Exam Reports
+
+* Total exams
+* Published exams
+* Active exams
+* Closed exams
+* Attempts per exam
+
+### Performance Reports
+
+* Average score
+* Highest score
+* Lowest score
+* Completion rate
+* Pass rate
+* Question accuracy
+* Difficult questions
+* Most skipped questions
+* Section performance
+* Subject performance
+
+### Commercial Reports – Phase 3
+
+* Orders
+* Successful payments
+* Failed payments
+* Refunds
+* Revenue
+* Revenue by exam
+* Revenue by date
+
+Support filtering by:
+
+* Date
+* Exam
+* Category
+* Subject
+* Section
+* User
+
+Support CSV/Excel export where applicable.
+
+---
+
+# 37. AUDIT LOG
+
+Audit important administrative activities.
+
+Examples:
+
+* User created
+* User updated
+* User deactivated
+* Role changed
+* Exam created
+* Exam edited
+* Exam published
+* Exam unpublished
+* Question imported
+* Question edited
+* Question deleted
+* Result modified
+* Certificate generated
+* Payment-related administrative action
+
+Capture:
+
+* User/Admin
+* Action
+* Date/time
+* Previous value
+* New value
+* IP
+* Device information where appropriate
+
+---
+
+# 38. DATABASE DESIGN
+
+Propose a normalized database design.
+
+At minimum consider entities such as:
+
+* User
+* Role
+* Permission
+* UserRole
+* Category
+* Subject
+* Section
+* Exam
+* ExamVersion
+* ExamConfiguration
+* Question
+* QuestionOption
+* QuestionMedia
+* ExamQuestion
+* Attempt
+* AttemptQuestion
+* AttemptAnswer
+* Result
+* ResultDetail
+* Certificate
+* Order
+* Payment
+* Entitlement
+* Notification
+* AuditLog
+
+For each entity define:
+
+* Purpose
+* Primary key
+* Important fields
+* Foreign keys
+* Relationships
+* Constraints
+* Indexes
+* Audit requirements
+
+Provide an ER relationship explanation.
+
+---
+
+# 39. API REQUIREMENTS
+
+Define API requirements for:
+
+### Authentication
+
+* Register
+* Login
+* Logout
+* Password setup
+* Forgot password
+* Reset password
+* Profile
+* Change password
+
+### Exam
+
+* Exam listing
+* Exam details
+* Categories
+* Subjects
+* Sections
+* Start exam
+* Resume exam
+
+### Attempt
+
+* Create attempt
+* Get attempt
+* Save answer
+* Get question
+* Navigate
+* Mark for review
+* Submit exam
+* Resume exam
+
+### Results
+
+* Result
+* Result details
+* Attempt history
+* Certificate
+
+### Admin
+
+* User management
+* Role management
+* Category management
+* Exam management
+* Section management
+* Question management
+* CSV import
+* CSV validation
+* Reports
+* Analytics
+
+### Payment – Phase 3
+
+* Create order
+* Initiate payment
+* Payment callback
+* Verify payment
+* Entitlement
+* Refund
+
+For each major API define:
+
+* HTTP method
+* Endpoint
+* Authentication
+* Authorization
+* Request
+* Response
+* Validation
+* Error responses
+* HTTP status codes
+* Idempotency requirements where applicable
+
+---
+
+# 40. NOTIFICATIONS
+
+Email notifications should support:
+
+* Registration
+* Password setup
+* Forgot password
+* Password changed
+* Exam purchase
+* Payment success
+* Payment failure
+* Certificate availability
+* Important exam notifications
+
+Make notification templates configurable where practical.
+
+---
+
+# 41. COMPLETE EDGE CASES
+
+Create a dedicated edge-case matrix.
+
+At minimum cover:
+
+* Duplicate registration
+* Duplicate email
+* Duplicate mobile
+* Invalid email
+* Invalid mobile
+* Expired password setup link
+* Expired password reset link
+* User starts exam and closes browser
+* Browser refresh
+* Browser crash
+* Internet disconnect
+* Server failure
+* API timeout
+* Timer expiry
+* Duplicate submission
+* Multiple browser tabs
+* Multiple devices
+* Question edited after attempt begins
+* Question deleted after attempt begins
+* Exam edited after attempt begins
+* Exam closed during active attempt
+* Duration changed during active attempt
+* Marking rules changed during active attempt
+* CSV duplicate
+* Invalid CSV
+* Invalid question type
+* Missing correct answer
+* Invalid option
+* Payment successful but entitlement missing
+* Payment failed
+* Payment callback received multiple times
+* Duplicate purchase
+* Certificate generation failure
+* Result calculation failure
+* Network recovery conflict
+
+For every scenario define:
+
+* Trigger
+* Expected behavior
+* User message
+* Data behavior
+* Logging
+* Recovery
+
+---
+
+# 42. COMPLETE USER FLOWS
+
+Document end-to-end flows.
+
+## Flow A – New User
+
+Public Website
+→ Browse Exam
+→ Exam Details
+→ Register
+→ Password Setup
+→ Login
+→ Dashboard
+→ Select Exam
+→ Instructions
+→ Start Exam
+→ Attempt Questions
+→ Submit
+→ Result
+→ Certificate
+
+## Flow B – Existing User
+
+Login
+→ Dashboard
+→ Select Exam
+→ Start
+→ Answer Questions
+→ Change Answers if Required
+→ Submit
+→ Result
+
+## Flow C – Resume Exam
+
+Login
+→ Ongoing Exam
+→ Resume
+→ Restore Questions
+→ Restore Answers
+→ Restore Remaining Time
+→ Continue
+→ Submit
+
+## Flow D – Network Failure
+
+Exam in Progress
+→ Network Failure
+→ User Notification
+→ Saved Answers Preserved
+→ Network Restored
+→ Synchronization
+→ Continue Exam
+
+## Flow E – Admin Creates Exam
+
+Admin Login
+→ Create Category
+→ Create Subject
+→ Create Section
+→ Create Exam
+→ Configure Rules
+→ Upload CSV
+→ Validate CSV
+→ Preview
+→ Import Questions
+→ Review
+→ Publish
+→ Exam Becomes Available
+
+## Flow F – Paid Exam
+
+User
+→ Browse Paid Exam
+→ View Price
+→ Purchase
+→ Payment
+→ Payment Verification
+→ Entitlement Created
+→ Start Exam
+→ Submit
+→ Result
+
+Include failure flows for every major journey.
+
+---
+
+# 43. UI SCREEN INVENTORY
+
+Create a complete screen inventory.
+
+For every screen define:
+
+* Screen Name
+* User Role
+* Purpose
+* Fields
+* Components
+* Buttons
+* Actions
+* Validation
+* Loading state
+* Empty state
+* Error state
+* Success state
+* Permissions
+* API dependencies
+
+Include both:
+
+## User Portal
+
+and
+
+## Admin Portal
+
+---
+
+# 44. NON-FUNCTIONAL REQUIREMENTS
+
+Define requirements for:
+
+### Performance
+
+* Page load
+* API response
+* Exam start
+* Answer save
+* Submission
+* Result generation
+
+### Scalability
+
+Support growth in:
+
+* Users
+* Questions
+* Exams
+* Attempts
+* Concurrent users
+
+### Availability
+
+Define uptime expectations.
+
+### Security
+
+Define authentication, authorization, encryption and secure data handling.
+
+### Accessibility
+
+Consider WCAG-aligned accessibility.
+
+### Responsive Design
+
+Support:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile browser
+
+### Browser Compatibility
+
+Define supported modern browsers.
+
+### Backup
+
+Define:
+
+* Database backup
+* File/media backup
+* Retention
+* Recovery
+
+### Monitoring
+
+Define:
+
+* Application logs
+* API logs
+* Error monitoring
+* Performance monitoring
+* Security monitoring
+
+---
+
+# 45. QA AND TESTING STRATEGY
+
+Create a comprehensive QA strategy.
+
+Include:
+
+* Requirement testing
+* Functional testing
+* UI testing
+* API testing
+* Database testing
+* Integration testing
+* Regression testing
+* Smoke testing
+* Sanity testing
+* Security testing
+* Performance testing
+* Load testing
+* Stress testing
+* Compatibility testing
+* Responsive testing
+* Accessibility testing
+* Payment testing
+* Email testing
+* Timer testing
+* Auto-save testing
+* Network recovery testing
+* Session testing
+* Randomization testing
+* Scoring testing
+
+Identify the highest-risk modules.
+
+Create representative test scenarios for:
+
+* Authentication
+* Exam start
+* Exam navigation
+* Answer saving
+* Answer modification
+* Timer
+* Auto-submit
+* Scoring
+* Result
+* CSV import
+* Question reuse
+* Payment
+* Security
+
+---
+
+# 46. ACCEPTANCE CRITERIA
+
+For every major module create clear acceptance criteria.
+
+Use:
+
+**Given / When / Then**
+
+Example:
+
+Given a registered user has valid credentials,
+
+When the user enters valid email and password,
+
+Then the system should authenticate the user and redirect them to the dashboard.
+
+Create acceptance criteria for:
+
+* Registration
+* Password setup
+* Login
+* Forgot password
+* Exam browsing
+* Exam start
+* Question navigation
+* Answer change
+* Auto-save
+* Timer
+* Submission
+* Scoring
+* Result
+* Certificate
+* CSV import
+* Admin exam creation
+* Exam publishing
+* Free exam
+* Paid exam
+* Reporting
+
+---
+
+# 47. BUSINESS RULES
+
+Create one consolidated business-rule section.
+
+Clearly define rules for:
+
+* Registration
+* Authentication
+* Exam access
+* Attempt limits
+* Timer
+* Answer modification
+* Final submission
+* Scoring
+* Negative marking
+* Randomization
+* Question reuse
+* Result generation
+* Certificate
+* Free exams
+* Paid exams
+* Exam lifecycle
+* Permissions
+* Data retention
+
+Important confirmed rule:
+
+**Answers can be changed during an active exam.**
+
+**Answers cannot be changed after final submission.**
+
+---
+
+# 48. OPEN DECISIONS / RECOMMENDATIONS
+
+Create a section named:
+
+**Open Decisions / Product Decisions Required**
+
+Do not silently make assumptions.
+
+For every unresolved requirement provide:
+
+* Decision
+* Available options
+* Recommended option
+* Technical impact
+* Product impact
+* Phase
+
+Examples of areas that may require future decisions:
+
+* Partial marking
+* Section-specific timers
+* Language support
+* Leaderboards
+* Ranking
+* Percentile
+* Payment provider
+* Refund rules
+* Certificate criteria
+* Exam proctoring
+* Data retention
+* Institution accounts
+* Multi-tenant support
+
+---
+
+# 49. MVP SCOPE
+
+Create a final MVP feature list.
+
+Prioritize functionality necessary to launch the first usable product.
+
+Recommended MVP areas:
+
+* Public website
+* Registration
+* Password setup
+* Login
+* Forgot password
+* User dashboard
+* Exam catalog
+* Categories
+* Subjects
+* Sections
+* Exam creation
+* Question bank
+* CSV import
+* Supported question types
+* Exam engine
+* Timer
+* Navigation
+* Answer modification during exam
+* Auto-save
+* Network recovery
+* Submission
+* Scoring
+* Result
+* Basic certificate
+* Admin roles
+* Basic reporting
+* Basic security
+* Audit logs
+* Responsive design
+
+Do not include unnecessary commercial complexity in MVP.
+
+---
+
+# 50. PHASE 2
+
+Recommend advanced features such as:
+
+* Advanced security controls
+* Enhanced question bank
+* Advanced analytics
+* Advanced performance analysis
+* Question difficulty analytics
+* Advanced reporting
+* More media-based questions
+* Enhanced certificate system
+* Advanced exam configuration
+* Advanced anti-cheating controls
+* Advanced user analytics
+
+Clearly define which features should be Phase 2.
+
+---
+
+# 51. PHASE 3 – COMMERCIALIZATION
+
+Define:
+
+* Paid exams
+* Payment gateway
+* Orders
+* Transactions
+* Entitlements
+* Refunds
+* Coupons
+* Discounts
+* Invoices
+* Revenue reporting
+* Subscription possibilities
+* Promotional campaigns
+* Commercial analytics
+
+The architecture should be designed from MVP so that these capabilities can be added without major database or application redesign.
+
+---
+
+# 52. FUTURE ROADMAP
+
+Suggest future possibilities separately from committed requirements.
+
+Examples:
+
+* AI-generated questions
+* AI explanations
+* Adaptive exams
+* Personalized learning
+* AI performance analysis
+* Smart recommendations
+* Leaderboards
+* Ranking
+* Percentile
+* Multi-language exams
+* Android application
+* iOS application
+* Institution accounts
+* Coaching institute accounts
+* White-label portals
+* Scheduled live exams
+* Advanced proctoring
+* Webcam monitoring
+* Browser lockdown
+* Subscription plans
+* Referral program
+* Affiliate system
+* Question marketplace
+
+Do not treat these as MVP requirements.
+
+---
+
+# 53. DEVELOPMENT RECOMMENDATIONS
+
+Provide practical technical recommendations for the developer regarding:
+
+* Modular architecture
+* Database design
+* API design
+* Authentication
+* Authorization
+* Exam engine architecture
+* Question-type abstraction
+* Scoring engine
+* Timer architecture
+* Auto-save architecture
+* File/media storage
+* CSV processing
+* Caching
+* Logging
+* Monitoring
+* Scalability
+* Versioning
+* Deployment
+* Backup
+* Security
+
+Do not force a specific technology stack unless there is a strong technical reason.
+
+If you recommend a technology, clearly explain why.
+
+---
+
+# 54. TRACEABILITY MATRIX
+
+Create a requirement traceability matrix containing:
+
+| Requirement ID | Requirement | Module | Phase | Priority | Acceptance Criteria | Test Area |
+| -------------- | ----------- | ------ | ----- | -------- | ------------------- | --------- |
+
+Use unique requirement IDs such as:
+
+AUTH-001
+EXAM-001
+QUESTION-001
+RESULT-001
+ADMIN-001
+PAY-001
+
+---
+
+# 55. PRIORITY
+
+Classify requirements as:
+
+* Must Have
+* Should Have
+* Could Have
+* Future
+
+Do not remove requirements simply because they are not MVP.
+
+Move them to the appropriate phase.
+
+---
+
+# 56. FINAL DOCUMENT REQUIREMENTS
+
+The final document must be:
+
+* Professional
+* Structured
+* Detailed
+* Developer-friendly
+* QA-friendly
+* Business-friendly
+* Scalable
+* Implementation-oriented
+
+Use tables wherever useful.
+
+Do not repeat the same requirement unnecessarily.
+
+For every major module provide:
+
+1. Purpose
+2. Actors
+3. Functional Requirements
+4. Business Rules
+5. Fields
+6. Validations
+7. User Flow
+8. Admin Flow
+9. Error Handling
+10. Edge Cases
+11. API Requirements
+12. Database Requirements
+13. Acceptance Criteria
+14. Phase
+15. Priority
+
+Clearly distinguish:
+
+**CONFIRMED REQUIREMENT**
+
+from:
+
+**RECOMMENDATION**
+
+from:
+
+**OPEN DECISION**
+
+Do not make assumptions silently.
+
+The final output should be detailed enough that a development team can use it to:
+
+**Estimate → Design → Develop → Test → UAT → Deploy → Maintain**
+
+the Online Exam Assessment Platform.
+
